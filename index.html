@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Very Serious Scientific Survey</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #ffe6ea;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 { color: #d6336c; font-size: 2.2rem; padding: 0 20px; }
+    img { width: 220px; border-radius: 15px; margin-bottom: 20px; }
+    .buttons { display: flex; gap: 20px; align-items: center; }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+    #yesBtn { background-color: #40c057; color: white; }
+    #noBtn { background-color: #fa5252; color: white; position: relative; }
+    .fine-print {
+      position: fixed;
+      bottom: 15px;
+      font-size: 0.75rem;
+      color: #868e96;
+      padding: 0 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Replace the src link below with a funny selfie or meme -->
+  <img id="memeImg" src="https://giphy.com" alt="Cute reaction">
+  
+  <h1 id="question">Does Shruti love Rahul more?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">Yes!</button>
+    <button id="noBtn" onmouseover="dodge()" ontouchstart="dodge()">No</button>
+  </div>
+
+  <div class="fine-print" id="finePrint">
+    *Results are legally binding and cannot be disputed by Rahul.
+  </div>
+
+  <script>
+    let yesScale = 1;
+    const phrases = [
+      "Nice try, Rahul!",
+      "Error 404: 'No' not supported",
+      "Are you sure about that?",
+      "Stop lying to yourself",
+      "The science says otherwise",
+      "Just admit defeat and click Yes"
+    ];
+
+    function dodge() {
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      
+      // Move the No button to a random spot on screen
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${Math.max(20, x)}px`;
+      noBtn.style.top = `${Math.max(20, y)}px`;
+      
+      // Change No button text and make Yes button bigger
+      noBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+      yesScale += 0.25;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function sayYes() {
+      document.getElementById('question').innerText = "I KNEW IT! Glad we finally settled this. 😌❤️";
+      // Replace this src link with a celebratory GIF or cute photo of you two
+      document.getElementById('memeImg').src = "https://giphy.com";
+      document.querySelector('.buttons').style.display = 'none';
+      document.getElementById('finePrint').innerText = "Screenshot saved for future arguments.";
+    }
+  </script>
+</body>
+</html>
