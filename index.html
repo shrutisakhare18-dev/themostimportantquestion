@@ -13,7 +13,7 @@
       height: 100vh;
       margin: 0;
       background-color: #4169E1;
-      font-family: 'Papyrus', 'Times New Roman', Chalkboard SE;
+      font-family: 'Papyrus', 'Chalkboard SE', 'Comic Sans MS', cursive;
       text-align: center;
       overflow: hidden;
     }
@@ -30,6 +30,7 @@
     button {
       padding: 15px 30px;
       font-size: 1.2rem;
+      font-family: inherit;
       border: none;
       border-radius: 12px;
       cursor: pointer;
@@ -42,7 +43,7 @@
       position: fixed;
       bottom: 15px;
       font-size: 0.75rem;
-      color: #868e96;
+      color: #e7f5ff;
       padding: 0 15px;
     }
   </style>
@@ -64,9 +65,8 @@
   </div>
 
   <script>
-
     let yesScale = 1;
-    let phraseIndex = 0; // Tracks which statement is next in order
+    let phraseIndex = 0;
 
     const phrases = [
       "Error 404: 'No' not supported",
@@ -104,7 +104,6 @@
       "Chod de",
       "Give up",
       "Just admit defeat"
-      // Add more lines here in quotes with a comma after each one!
     ];
 
     function dodge() {
@@ -117,22 +116,20 @@
       noBtn.style.left = `${Math.max(20, x)}px`;
       noBtn.style.top = `${Math.max(20, y)}px`;
       
-      // Show the current phrase in exact sequence
       noBtn.innerText = phrases[phraseIndex];
       
-      // Move to the next phrase, and stay on the final phrase once he reaches the end
       if (phraseIndex < phrases.length - 1) {
         phraseIndex++;
       }
 
-      yesScale += 0.25;
+      // Scaled down from 0.25 so the button fits all 35 phrases without covering the screen
+      yesScale += 0.08;
       yesBtn.style.transform = `scale(${yesScale})`;
     }
 
     function sayYes() {
-      document.getElementById('question').innerText = "Phew! 
-        Misery ended. Mischief managed. Messi won. 
-        Happy birthday, Padu 😌❤️";
+      // Fixed: Kept on one line so JavaScript doesn't throw a syntax error
+      document.getElementById('question').innerText = "Misery ended. Mischief managed. Messi won. Happy birthday, Padu 😌❤️";
       
       // PICTURE 2: Swaps in on the answer screen
       document.getElementById('memeImg').src = "answer.jpg";
@@ -140,7 +137,6 @@
       document.querySelector('.buttons').style.display = 'none';
       document.getElementById('finePrint').innerText = "Don't argue, tujhe Messi ki kasam";
     }
-    
   </script>
 </body>
 </html>
