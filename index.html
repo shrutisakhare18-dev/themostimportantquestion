@@ -12,13 +12,20 @@
       justify-content: center;
       height: 100vh;
       margin: 0;
-      background-color: #ffe6ea;
+      background-color: #4169E1;
       font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
       text-align: center;
       overflow: hidden;
     }
-    h1 { color: #d6336c; font-size: 2.2rem; padding: 0 20px; }
-    img { width: 220px; border-radius: 15px; margin-bottom: 20px; }
+    h1 { color: #ffffff; font-size: 2.2rem; padding: 0 20px; }
+    img { 
+      width: 240px; 
+      height: 240px;
+      object-fit: cover;
+      border-radius: 15px; 
+      margin-bottom: 20px; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
     .buttons { display: flex; gap: 20px; align-items: center; }
     button {
       padding: 15px 30px;
@@ -29,8 +36,8 @@
       font-weight: bold;
       transition: transform 0.2s;
     }
-    #yesBtn { background-color: #40c057; color: white; }
-    #noBtn { background-color: #fa5252; color: white; position: relative; }
+    #yesBtn { background-color: #db7093; color: pale violet red; }
+    #noBtn { background-color: #000000; color: black; position: relative; }
     .fine-print {
       position: fixed;
       bottom: 15px;
@@ -42,8 +49,8 @@
 </head>
 <body>
 
-  <!-- Replace the src link below with a funny selfie or meme -->
-  <img id="memeImg" src="https://giphy.com" alt="Cute reaction">
+  <!-- PICTURE 1: Shows on the question screen -->
+  <img id="memeImg" src="question.jpg" alt="Question photo">
   
   <h1 id="question">Does Shruti love Rahul more?</h1>
 
@@ -59,35 +66,46 @@
   <script>
     let yesScale = 1;
     const phrases = [
-      "Nice try, Rahul!",
       "Error 404: 'No' not supported",
-      "Are you sure about that?",
-      "Stop lying to yourself",
-      "The science says otherwise",
-      "Just admit defeat and click Yes"
+      "Really Rahul?",
+      "Come on babe",
+      "Meri hongi tumhare paas",
+      "FO Padu",
+      "Bhak!",
+      "Phook ke aaya hai kya",
+      "Galat jawab",
+      "Minus Saath Karod",
+      "Leuve Lyab",
+      "Birthday ke din gaali khaane wale kaam mat kar",
+      "Abey saale?",
+      "Last warning",
+      "Dekh le",
+      "Pakka?",
+      "Ja re",
+      "Just admit defeat"
     ];
 
     function dodge() {
       const noBtn = document.getElementById('noBtn');
       const yesBtn = document.getElementById('yesBtn');
       
-      // Move the No button to a random spot on screen
       const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
       const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
       noBtn.style.position = 'absolute';
       noBtn.style.left = `${Math.max(20, x)}px`;
       noBtn.style.top = `${Math.max(20, y)}px`;
       
-      // Change No button text and make Yes button bigger
       noBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
       yesScale += 0.25;
       yesBtn.style.transform = `scale(${yesScale})`;
     }
 
     function sayYes() {
-      document.getElementById('question').innerText = "I KNEW IT! Glad we finally settled this. 😌❤️";
-      // Replace this src link with a celebratory GIF or cute photo of you two
-      document.getElementById('memeImg').src = "https://giphy.com";
+      document.getElementById('question').innerText = "Phew! Misery ended. Mischief managed. Messi won. Happy birthday Padu 😌❤️";
+      
+      // PICTURE 2: Swaps in on the answer screen
+      document.getElementById('memeImg').src = "answer.jpg";
+      
       document.querySelector('.buttons').style.display = 'none';
       document.getElementById('finePrint').innerText = "Screenshot saved for future arguments.";
     }
